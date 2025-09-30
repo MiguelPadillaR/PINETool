@@ -137,15 +137,15 @@ For commercial use or any inquiries regarding rights, please contact the group's
 If you use **PINETool** in your research or projects, please cite it appropriately. Prior authorization from the **Molecular Biology and Biotechnology (BIO-114) research group at Universidad de Málaga** is required for any use of PINETool. For inquiries, contact **canovas@uma.es**.  
 
 #### **APA Format**  
-> Padilla Romo, Miguel L., 2023 . *PINETool: The Picasso Integrated-Network Expression Tool*. Molecular Biology and Biotechnology (BIO-114) research group, Universidad de Málaga.  
+> Padilla-Romo, M. L. Navas-Delgado, I. Ávila-Sáez, C., 2023 . *PINETool: The Picasso Integrated-Network Expression Tool*. Molecular Biology and Biotechnology (BIO-114) research group, Universidad de Málaga.  
 
 #### **IEEE Format**  
-> Padilla Romo, Miguel L., "*PINETool: The Picasso Integrated-Network Expression Tool*," Molecular Biology and Biotechnology (BIO-114) research group, Universidad de Málaga, 2023.  
+> Padilla-Romo, M. L. Navas-Delgado, I. Ávila-Sáez, C., "*PINETool: The Picasso Integrated-Network Expression Tool*," Molecular Biology and Biotechnology (BIO-114) research group, Universidad de Málaga, 2023.  
 
 #### **BibTeX Format**  
 ```bibtex
 @misc{PINETool,
-  author = {Padilla Romo, Miguel L.},
+  author = {Padilla-Romo, M. L. Navas-Delgado, I. Ávila-Sáez, C.},
   title = {PINETool: The Picasso Integrated-Network Expression Tool},
   year = {2023},
   institution = {Molecular Biology and Biotechnology (BIO-114) research group, Universidad de Málaga},
@@ -153,16 +153,16 @@ If you use **PINETool** in your research or projects, please cite it appropriate
 }
 ```
 #### MLA Format
-> Padilla Romo, Miguel L., PINETool: The Picasso Integrated-Network Expression Tool. Molecular Biology and Biotechnology (BIO-114) research group, Universidad de Málaga, 2023.
+> Padilla-Romo, M. L. Navas-Delgado, I. Ávila-Sáez, C., PINETool: The Picasso Integrated-Network Expression Tool. Molecular Biology and Biotechnology (BIO-114) research group, Universidad de Málaga, 2023.
 
 #### Chicago Format
-> Padilla Romo, Miguel L., PINETool: The Picasso Integrated-Network Expression Tool. Molecular Biology and Biotechnology (BIO-114) research group, Universidad de Málaga, 2023.
+> Padilla-Romo, M. L. Navas-Delgado, I. Ávila-Sáez, C., PINETool: The Picasso Integrated-Network Expression Tool. Molecular Biology and Biotechnology (BIO-114) research group, Universidad de Málaga, 2023.
 
 ⚠️ Note: PINETool requires prior authorization for use. Please contact **canovas@uma.es** for permission and further details.
 
 ## Questions
-If you have any coding/programming questions, feel free to reach me via GitHub!
+If you have any coding/programming questions, feel free to reach out!
 
--Miguel
+- Miguel
 
 
