@@ -1,0 +1,61 @@
+:root {
+    --history-scale: 0.5;
+    /* Set the default scaling factor to 1.0 */
+}
+
+.blast-history {
+    background-color: rgba(78, 94, 66, 0.778);
+    padding: 10px;
+    border: 2px solid #ecf0f1;
+    border-radius: 25px;
+    max-height: max-content;
+    width: 100%;
+    max-width: 330px;
+    /* This allows the component to expand based on content */
+}
+
+.blast-history h2 {
+    color: #ecf0f1;
+    font-size: 1.2em;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+accordion-group {
+    overflow: hidden;
+}
+
+accordion-group heading {
+    white-space: unset;
+}
+
+.blast-history-list ol {
+    padding: 0;
+    width: 100%;
+    white-space: nowrap;
+    overflow-y: scroll;
+    /* Hide overflowing text */
+
+}
+
+.blast-history-list li {
+    font-size: 80%;
+    margin: calc(0.5em * var(--history-scale)) 0;
+}
+
+.blast-history-list a {
+    font-size: calc(1em * var(--history-scale));
+    text-decoration: none;
+}
+
+.hist_btn {
+    background-color: transparent;
+    /* Transparent fill color */
+    border: none;
+    /* Remove default button border */
+    color: rgba(78, 94, 66, 0.778);
+}
+
+.hist_btn:hover {
+    color: rgba(78, 94, 66, 1);
+}

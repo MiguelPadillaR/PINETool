@@ -1,0 +1,16 @@
+<p style='height: 1.825em;'></p>
+<div class="blast-history">
+    <h2>Blast History</h2>
+    <accordion [isAnimated]="true">
+        <accordion-group heading="Last 10 BLASTs" [isOpen]="true">
+            <div class="blast-history-list">
+                <ol>
+                    <li *ngFor="let blast of blastHistory">
+                        <button class="hist_btn" (click)="onFileSelected(blast[0], blast[1],blast[2])">{{ blast[0]
+                            }}</button>
+                    </li>
+                </ol>
+            </div>
+        </accordion-group>
+    </accordion>
+</div>

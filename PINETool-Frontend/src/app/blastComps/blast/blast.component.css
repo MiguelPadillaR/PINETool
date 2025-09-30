@@ -1,0 +1,187 @@
+/* styles.css */
+.blast-container {
+  background-color: #ede6de;
+  /* White-ish background */
+  padding: 40px;
+  /* Add padding to create space between content and box */
+  padding-left: 100px;
+  border: 1px solid #ccc;
+  /* Add a border for the box */
+  border-radius: 5px;
+  /* Add rounded corners for a softer look */
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  /* Add a subtle shadow for depth */
+
+}
+
+accordion {
+  max-width: 100%;
+}
+
+.dropdown {
+  display: block;
+  width: 100%;
+  height: calc(2.25rem + 2px);
+  padding: .375rem .75rem;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #000;
+  background-color: rgb(220, 225, 226);
+  background-clip: padding-box;
+  border: 1px solid #ced4da;
+  border-radius: .25rem;
+  transition: .15s ease-in-out;
+}
+
+.dropdown:hover {
+  border-color: rgba(78, 94, 66);
+  background-color: rgba(78, 94, 66, 0.778);
+  color: blanchedalmond;
+}
+
+.dropdown:focus {
+  border-color: rgba(78, 94, 66);
+  outline: 0;
+  box-shadow: 0 0 0 0.2rem rgb(96, 99, 99);
+}
+
+.blastn-tasks,
+.blastp-tasks,
+.blastx-tasks,
+.tblastn-tasks {
+  margin-top: 20px;
+}
+
+input {
+  margin: 10px;
+  /* Adds space between radio buttons */
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.blast-fasta-form {
+  /* Set a max-width to limit the textarea's width */
+  max-width: 95%;
+}
+
+textarea {
+  /* Set the textarea width to 100% of its container */
+  width: 95%;
+}
+
+.blast-advanced-params {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.blast-advanced-params label {
+  color: rgba(78, 94, 66, 1);
+  font-weight: bold;
+  margin-right: 10px;
+}
+
+table {
+  font-size: large;
+  border-collapse: collapse;
+  border-style: groove;
+  border-color: rgba(78, 94, 66, 0.778);
+  margin: auto;
+}
+
+th,
+td {
+  border: none;
+  /* Remove borders */
+  text-align: left;
+  padding: 8px;
+
+  /* Adjust the padding as needed */
+  input {
+    width: 4.5vh;
+  }
+}
+
+.bton {
+  background-color: rgba(78, 94, 66, 0.778);
+  color: #ecf0f1;
+  font-size: 18px;
+  padding: 10px;
+  border-style: solid #000;
+  border-radius: 10px;
+  margin-top: 10pt
+}
+
+.bton:hover {
+  background-color: rgba(78, 94, 66, 1);
+  transition: background-color 0.2s;
+}
+
+input[type="file"] {
+  border: 2px solid #ccc;
+  border-radius: 5px;
+  padding-left: 50px;
+  padding-right: 50px;
+  padding-top: 30px;
+  padding-bottom: 30px;
+  font-size: 16px;
+  background-color: rgb(220, 225, 226);
+  color: rgba(78, 94, 66);
+  transition: 0.3s ease;
+}
+
+input[type="file"]:hover {
+  cursor: pointer;
+  border-color: #aaa;
+  background-color: rgba(78, 94, 66, 0.778);
+  color: blanchedalmond;
+  transition: 0.3s;
+}
+
+input[type="file"]:focus {
+  outline: none;
+  border-color: #66afe9;
+  box-shadow: 0 0 5px rgba(102, 175, 233, 0.5);
+}
+
+.optional-extraction {
+  margin-top: 2%;
+  font-size: large;
+}
+
+input {
+  border-radius: 5pt;
+  font-size: 16px;
+  font-weight: bold;
+  color: rgba(78, 94, 66);
+  background-color: rgb(220, 225, 226);
+  box-shadow: 0 0 5px rgba(102, 175, 233, 0.5);
+}
+
+input:hover {
+  background-color: rgba(78, 94, 66, 0.778);
+  color: blanchedalmond;
+  transition: 0.3s ease;
+}
+
+.extLabel{
+  cursor: pointer;
+}
+
+.extLabel:hover{
+  text-decoration: underline solid;
+  text-decoration-thickness: 2pt;
+}
+
+.topExt {
+  width: 4.5vh;
+}
+
+.extRange {
+  width: 7vh;
+}
+
+.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

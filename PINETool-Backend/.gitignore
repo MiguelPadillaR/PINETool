@@ -1,0 +1,11 @@
+BLAST_results
+dbs
+fastaBlastFiles
+fastaDbFiles
+temp_files
+venv
+.idea
+.DS_Store
+__pycache__
+data
+.venv

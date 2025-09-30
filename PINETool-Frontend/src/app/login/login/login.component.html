@@ -1,0 +1,56 @@
+<!-- login.component.html -->
+<div class="login-container">
+  <h2>Login</h2>
+  <h6>Enter with your Picasso credentials:</h6>
+  <div class="form-group">
+    <label for="username">Username:</label>
+    <input type="text" id="username" [(ngModel)]="username" />
+  </div>
+
+  <div class="form-group">
+    <label for="password">Password:</label>
+    <input type="password" id="password" [(ngModel)]="password" />
+  </div>
+
+  <button (click)="login()">Login</button>
+  <p></p>
+  <p>If this is your first time using PINETool, check you have installed all necessary scripts in your Picasso workspace
+    (check <b>Installation: Easy way</b> on the <a class="quickLink" href="../../../assets/PINETool-SETUP-GUIDE.pdf"
+      target="_blank">PINETool Setup Guide</a>).</p>
+
+  <div class="logo">
+    <a href="https://fmp.uma.es/" target="_blank">
+      <img class="brand-logo" src="assets/Bio114-new-logo.png" alt="logo">
+    </a>
+  </div>
+
+  <!-- Alerts for user notifications -->
+  <alert *ngIf="informationMessage && !successMessage" type="info" [dismissible]=false>
+    <div *ngFor="let line of informationMessage.split('\n'); let i = index">
+      {{ line }}
+      <br *ngIf="i !== informationMessage.split('\n').length - 1" /> <!-- Add <br> for all lines except the last one -->
+    </div>
+  </alert>
+  <p></p>
+
+  <!-- Progress bar -->
+  <div *ngIf="this.inProgress" class="card">
+    <p-progressBar color="#257AFF" mode="indeterminate" [style]="{'height': '6px'}"></p-progressBar>
+  </div>
+  <p></p>
+
+
+  <alert *ngIf="errorMessage && !successMessage" type="danger" [dismissible]=false>
+    <div *ngFor="let line of errorMessage.split('\n'); let i = index">
+      {{ line }}
+      <br *ngIf="i !== errorMessage.split('\n').length - 1" /> <!-- Add <br> for all lines except the last one -->
+    </div>
+  </alert>
+  <p></p>
+  <alert *ngIf="successMessage" type="success" [dismissible]=false>
+    <div *ngFor="let line of successMessage.split('\n'); let i = index">
+      {{ line }}
+      <br *ngIf="i !== successMessage.split('\n').length - 1" /> <!-- Add <br> for all lines except the last one -->
+    </div>
+  </alert>
+</div>

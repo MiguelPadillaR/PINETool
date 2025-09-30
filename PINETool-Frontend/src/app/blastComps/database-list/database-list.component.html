@@ -1,0 +1,36 @@
+<div class="row">
+  <div class="col-md-6">
+    <!-- Nucl Databases -->
+    <div class="card">
+      <div class="card-header">
+        <h5>Nucleotide Databases</h5>
+      </div>
+      <div class="card-body" style="max-height: 180px; overflow-y: auto;">
+        <div *ngFor="let db of databases" class="nucldb">
+          <label *ngIf="db.db_type=='nucl'">
+            <input type="radio" [(ngModel)]="selectedDatabase" [value]="db.db_name" name="databaseRadio"
+              (click)="selectDatabase(db.db_name)" /> {{ db.db_name }}
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-6">
+    <!-- Prot Databases -->
+    <div class="card">
+      <div class="card-header">
+        <h5>Protein Databases</h5>
+      </div>
+      <div class="card-body" style="max-height: 180px; overflow-y: auto;">
+        <div *ngFor="let db of databases" class="protdb">
+          <label *ngIf="db.db_type=='prot'">
+            <input type="radio" [(ngModel)]="selectedDatabase" [value]="db.db_name" name="databaseRadio"
+              (click)="selectDatabase(db.db_name)" /> {{ db.db_name }}
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<p></p>

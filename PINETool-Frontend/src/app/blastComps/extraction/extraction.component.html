@@ -1,0 +1,173 @@
+<div class="extraction">
+  <h2>BLAST sequence extraction</h2>
+  <tabset>
+    <tab>
+      <ng-template tabHeading>
+        <h4>Manual Ext.</h4>
+      </ng-template>
+      <accordion [isAnimated]="true">
+        <accordion-group heading="Module description:">
+          <h5>Overview:</h5>
+          <p>This module <b>allows the user to extract a FASTA sequence directly from the selected BLASTdb.</b> The user
+            has one of two options:</p>
+          <ul>
+            <li><b>Retrieve a full entry:</b> The user must leave the range fields empty, select the database and only
+              introduce the entry ID.
+            </li>
+            <li><b>Retrieve a part of the entry:</b> The user must select the database and use all fields available to
+              specify the subsequence.
+            </li>
+            <li><b>Retrieve all BLASTdb entries:</b> The user must type <b>'all'</b> in the ID field and leave the range
+              fields empty. If a range is set, it will return all entries' subsequences within the range range instead
+              of the full sequence.
+            </li>
+          </ul>
+          <p><b>NOTE:</b> First range index is 1, not 0!</p>
+        </accordion-group>
+
+        <accordion-group heading="Select database:" [isOpen]="true" [isDisabled]="true">
+          <div class="blast-database">
+            <app-database-list (selectedDatabaseChange)="onDatabaseSelected($event)"></app-database-list>
+          </div>
+        </accordion-group>
+
+        <accordion-group heading="Multiple extractions:" [isOpen]="true" [isDisabled]="true">
+          <div class="params">
+            <div *ngFor="let extraction of extractions; let i = index" class="params">
+              <div class="form-group">
+                <label for="entryId{{ i }}">Entry ID:</label>
+                <input type="text" id="entryId{{ i }}" name="entryId{{ i }}" class="form-control"
+                  [(ngModel)]="extraction.entryId">
+              </div>
+
+              <div class="form-group">
+                <label for="rangeFrom{{ i }}">Range From:</label>
+                <input type="number" id="rangeFrom{{ i }}" name="rangeFrom{{ i }}" class="form-control"
+                  [(ngModel)]="extraction.rangeFrom" pattern="[0-9]*">
+              </div>
+
+              <div class="form-group">
+                <label for="rangeTo{{ i }}">Range To:</label>
+                <input type="number" id="rangeTo{{ i }}" name="rangeTo{{ i }}" class="form-control"
+                  [(ngModel)]="extraction.rangeTo" pattern="[0-9]*">
+              </div>
+
+              <button class="bton-sml" (click)="removeExtraction(i)">Remove</button>
+            </div>
+
+            <button class="bton-sml" (click)="addExtraction()">Add one more sequence extraction</button>
+          </div>
+        </accordion-group>
+      </accordion>
+    </tab>
+    <tab>
+      <ng-template tabHeading>
+        <h4>Batch Ext.</h4>
+      </ng-template>
+      <accordion [isAnimated]="true">
+        <accordion-group heading="Module description:" [isOpen]="true">
+          <h5>Overview:</h5>
+          <p>If multiple extractions from multiple BLASTdbs are needed and using the manual extraction module is too
+            time consuming, the user can load a CSV file that contains the following information in each line:</p>
+          <ul>
+            <li><b>The BLASTdb path</b> (full or relative path).</li>
+            <li><b>The FASTA id of the entry.</b></li>
+            <li><b>The start index.</b></li>
+            <li><b>The finish index.</b></li>
+          </ul>
+          <p>If no valid range is specified (both index are not provided or are the same number), it will extract the
+            entire sequence.<br>
+            Remember, full path is dependant on the Picasso username, so users should get it by selecting the database
+            from the <b>Local Database</b> tab in the <b>Database</b> module.</p>
+        </accordion-group>
+        <accordion-group heading="EXAMPLE:" [isOpen]="false">
+          <ul>
+            <li><b>If you want to use local custom BLASTdbs:</b></li>
+            <ul>
+              <li>Use <b><i>data/dbs/dbname/dbname</i></b> or <b><i>full/path/dbname/dbname</i></b>.<br><br>
+                For example, if there were two local custom BLASTdb named "viral_genomic" and "mouse_genomic", the file
+                could look like this:</li>
+            </ul>
+            <p></p>
+            <pre>
+  # Getting a fragment of an entry using relative path
+  /data/dbs/viral_genomic/viral_genomic,NC_045512,1,1500
+
+  # Getting the whole entry from another BLASTdb
+  /data/dbs/mouse_genomic/mouse_genomic,NC_000067
+  # Same but using identical indexes
+  /data/dbs/mouse_genomic/mouse_genomic,NC_000067,10,10
+            </pre>
+            <p>Remember full path is dependant on the Picasso username, so users should get it y selecting the database
+              from the <b>Local Database</b> tab in the <b>Database</b> module.</p>
+            <li><b>If you want to use the default PINETool databases:</b></li>
+            <ul>
+              <li>Use <b><i>../BLASTDB/defaultdbname/defaultdbname</i></b> or
+                <b><i>full/path/defaultdbname/defaultdbname</i></b>.<br><br>
+                <b>You can copy the following text into a text file, save it and use it here to extract these
+                  sequences.</b>
+              </li>
+            </ul>
+            <p></p>
+            <pre>
+  # Getting a fragment of an entry using relative path
+  ../PINASTER_BLASTDB/Pinus_p-long/Pinus_p-long,177756909,1,1500
+
+  # Getting the whole entry using identical indexes and full path
+  /mnt/home/users/cvi_114_uma/mleonardo/PINASTER_BLASTDB/Pinus_p-long/Pinus_p-long,176658160,30,30
+
+  # Getting a fragment of an entry from another BLASTdb using relative path
+  /mnt/home/users/cvi_114_uma/mleonardo/PINASTER_BLASTDB/Pinus_p-short/Pinus_p-short,contig_100511,1,1000
+
+  # Getting a whole entry from another BLASTdb by not providing indexes using full path
+  ../PINASTER_BLASTDB/Pinus_p-short/Pinus_p-short,contig_100511
+            </pre>
+          </ul>
+        </accordion-group>
+
+        <accordion-group heading="Upload .csv batch file:" [isOpen]="true" [isDisabled]="true">
+          <div class="file-input">
+            <p><i>Drag a file or click to select one manually:</i></p>
+            <input type="file" id="batch" (change)="onFileSelected($event)" />
+          </div>
+        </accordion-group>
+      </accordion>
+
+    </tab>
+  </tabset>
+  <p></p>
+
+  <!-- Alerts for user notifications -->
+  <alert *ngIf="informationMessage && !successMessage" type="info" [dismissible]=false>
+    <div *ngFor="let line of informationMessage.split('\n'); let i = index">
+      {{ line }}
+      <br *ngIf="i !== informationMessage.split('\n').length - 1" /> <!-- Add <br> for all lines except the last one -->
+    </div>
+  </alert>
+  <p></p>
+
+  <!-- Progress bar -->
+  <div *ngIf="this.inProgress" class="card">
+    <p-progressBar color="#257AFF" mode="indeterminate" [style]="{'height': '6px'}"></p-progressBar>
+  </div>
+  <p></p>
+
+
+  <alert *ngIf="errorMessage && !successMessage" type="danger" [dismissible]=false>
+    <div *ngFor="let line of errorMessage.split('\n'); let i = index">
+      {{ line }}
+      <br *ngIf="i !== errorMessage.split('\n').length - 1" /> <!-- Add <br> for all lines except the last one -->
+    </div>
+  </alert>
+  <p></p>
+  <alert *ngIf="successMessage" type="success" [dismissible]=false>
+    <div *ngFor="let line of successMessage.split('\n'); let i = index">
+      {{ line }}
+      <br *ngIf="i !== successMessage.split('\n').length - 1" /> <!-- Add <br> for all lines except the last one -->
+    </div>
+  </alert>
+  <!-- Sequence extraction button -->
+  <div class="seq-ext-button">
+    <button class="bton" (click)="extractSequences()">Extract sequence</button>
+  </div>
+</div>

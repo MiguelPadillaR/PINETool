@@ -1,0 +1,204 @@
+<div class="blast-container">
+  <h2>BLAST</h2>
+
+  <accordion [isAnimated]="true">
+    <accordion-group heading="Module description:">
+      <h5>Overview:</h5>
+      <p>This module <b>allows the user to make a BLAST query and display the results in the <i>Results module</i></b>.
+        The user can upload a FASTA file or paste the sequence in the textbox.
+        If no ID is provided in the pasted sequence, default ID will be assigned ('query_sequence').<br>
+        Depending on the choice selected for the query sequence, the entry for the results will show up in the BLAST
+        history (on the Results module) with the default ID, the FASTA ID of the first pasted sequence or the FASTA file
+        name.<br>
+        <b>NOTE:</b> If a pasted sequence and a FASTA file are provided at the same time, the query will use the file
+        over the sequence.
+      </p>
+      <h5>How to run a BLAST query:</h5>
+      <ol>
+        <li>Upload the FASTA file or paste the query sequence.</li>
+        <li>Choose an available database. Make sure the query sequence and BLASTdb match the BLAST search type.</li>
+        <li>Press the "Launch BLAST" button and wait until is finished.</li>
+      </ol>
+      <b>NOTE:</b> The bigger the files, the longer the waiting. Please be patient in those cases.
+    </accordion-group>
+  </accordion>
+  <accordion [isAnimated]="true">
+    <accordion-group heading="BLAST type" [isOpen]="true" [isDisabled]="true">
+      <!-- Dropdown for selecting the type of BLAST -->
+      <div class="blast-type">
+        <select [(ngModel)]="selectedBlastType" class="dropdown" (change)="updateBlastParams()">
+          <option value="blastn">BLASTN - nucleotide query to nucleotide db</option>
+          <option value="blastp">BLASTP - protein query to protein db</option>
+          <option value="blastx">BLASTX - nucleotide query to protein db</option>
+          <option value="tblastn">TBLASTN - protein query to nucleotide db</option>
+        </select>
+
+        <div *ngIf="selectedBlastType === 'blastn'" class="blastn-tasks">
+          <label>
+            <input type="radio" [(ngModel)]="selectedTask" value="megablast" name="blastnTask" checked>
+            MEGABLAST
+          </label>
+          <label>
+            <input type="radio" [(ngModel)]="selectedTask" value="dc-megablast" name="blastnTask">
+            DC-MEGABLAST
+          </label>
+          <label>
+            <input type="radio" [(ngModel)]="selectedTask" value="blastn" name="blastnTask">
+            BLASTN
+          </label>
+          <label>
+            <input type="radio" [(ngModel)]="selectedTask" value="blastn-short" name="blastnTask">
+            BLASTN-Short
+          </label>
+          <label>
+            <input type="radio" [(ngModel)]="selectedTask" value="rmblastn" name="blastnTask">
+            RM-BLASTN
+          </label>
+        </div>
+
+        <div *ngIf="selectedBlastType === 'blastp'" class='blastp-tasks'>
+          <label>
+            <input type="radio" [(ngModel)]="selectedTask" value="blastp" name="blastpTask" checked>
+            BLASTP
+          </label>
+          <label>
+            <input type="radio" [(ngModel)]="selectedTask" value="blastp-fast" name="blastpTask">
+            BLASTP-Fast
+          </label>
+          <label>
+            <input type="radio" [(ngModel)]="selectedTask" value="blastp-short" name="blastpTask">
+            BLASTP-Short
+          </label>
+        </div>
+
+        <div *ngIf="selectedBlastType === 'blastx'" class='blastx-tasks'>
+          <label>
+            <input type="radio" [(ngModel)]="selectedTask" value="blastx" name="blastxTask" checked>
+            BLASTX
+          </label>
+          <label>
+            <input type="radio" [(ngModel)]="selectedTask" value="blastx-fast" name="blastxTask">
+            BLASTX-Fast
+          </label>
+        </div>
+
+        <div *ngIf="selectedBlastType === 'tblastn'" class='tblastn-tasks'>
+          <label>
+            <input type="radio" [(ngModel)]="selectedTask" value="tblastn" name="tblastnTask" checked>
+            TBLASTN
+          </label>
+          <label>
+            <input type="radio" [(ngModel)]="selectedTask" value="tblastn-fast" name="tblastnTask">
+            TBLASTN-Fast
+          </label>
+        </div>
+
+
+      </div>
+    </accordion-group>
+    <accordion-group heading="Query sequence" [isOpen]="true" [isDisabled]="true">
+      <!-- Inside your BLAST component template -->
+      <div class="blast-fasta-form">
+        <label for="fastaSequence">Enter FASTA Sequence:</label>
+        <p> <!-- Skip line--> </p>
+        <textarea id="fastaSequence" [(ngModel)]="fasta_text_sequence" rows="10" cols="100"></textarea>
+      </div>
+    </accordion-group>
+    <accordion-group heading="Or upload a FASTA file:" [isOpen]="true" [isDisabled]="true">
+      <!-- Button to upload FASTA file -->
+      <div class="blast-upload-button">
+        <p><i>Drag a file or click to select one manually:</i></p>
+        <input type="file" id="batch" (change)="onFileSelected($event)" />
+      </div>
+    </accordion-group>
+    <accordion-group heading="Select database:" [isOpen]="true" [isDisabled]="true">
+      <!-- Dropdown for selecting reference database -->
+      <div class="blast-database">
+        <app-database-list (selectedDatabaseChange)="onDatabaseSelected($event)"></app-database-list>
+        <!-- Add more database options as needed -->
+      </div>
+    </accordion-group>
+    <!-- Advanced parameters section (hidden by default) -->
+    <accordion-group heading="Advanced settings" [isOpen]="false">
+      <div class="blast-advanced-params">
+        <table>
+          <tr>
+            <th></th>
+            <th>Default values</th>
+            <th>Recommended values</th>
+            <th colspan="2" style="text-align: center;">Settings</th>
+            <th><label class="extLabel"><input type="checkbox" [(ngModel)]="addExtraction" (click)="updateAutoExtraction()">Extract top
+                hits</label>
+            </th>
+          </tr>
+          <tr>
+            <td><b>BLASTn</b></td>
+            <td>Evalue = 10<br>Word size ≥ 11</td>
+            <td>Evalue = 10<br>Word size = 11</td>
+            <td><label for="evalue" [(ngModel)]="evalue">E-value cutoff:</label></td>
+            <td><input type="number" [(ngModel)]="evalue" placeholder="10.0"></td>
+            <td *ngIf="addExtraction">
+              <label [class.disabled]="disableExtRange">
+                Extraction range:
+                <input 
+                  type="number" 
+                  class="extRange" 
+                  [(ngModel)]="extRange" 
+                  [disabled]="disableExtRange">
+                bps. <span *ngIf="disableExtRange" style="color: orange;">NOT IMPLEMENTED</span>
+              </label>
+            </td>            
+          </tr>
+          <tr>
+            <td><b>BLASTP/X</b></td>
+            <td>Evalue = 10<br>Word size ≥ 7</td>
+            <td>Evalue = 10<br>Word size = 11</td>
+            <td><label for="wordSize">Word size:</label></td>
+            <td><input type="number" [(ngModel)]="wordSize"></td>
+            <td><label *ngIf="addExtraction">Extract from top <input type="number" class="topExt"
+                  [(ngModel)]="extEntries">hit results.</label></td>
+          </tr>
+        </table>
+      </div>
+    </accordion-group>
+  </accordion>
+
+  <p></p>
+
+  <!-- Alerts for user notifications -->
+  <alert *ngIf="informationMessage && !successMessage" type="info" [dismissible]=false>
+    <div *ngFor="let line of informationMessage.split('\n'); let i = index">
+      {{ line }}
+      <br *ngIf="i !== informationMessage.split('\n').length - 1" /> <!-- Add <br> for all lines except the last one -->
+    </div>
+  </alert>
+  <p></p>
+
+  <!-- Progress bar -->
+  <div *ngIf="this.inProgress" class="card">
+    <p-progressBar color="#257AFF" mode="indeterminate" [style]="{'height': '6px'}"></p-progressBar>
+  </div>
+  <p></p>
+
+
+  <alert *ngIf="errorMessage && !successMessage" type="danger" [dismissible]=false>
+    <div *ngFor="let line of errorMessage.split('\n'); let i = index">
+      {{ line }}
+      <br *ngIf="i !== errorMessage.split('\n').length - 1" /> <!-- Add <br> for all lines except the last one -->
+    </div>
+  </alert>
+  <p></p>
+
+  <alert *ngIf="successMessage" type="success" [dismissible]=false>
+    <div *ngFor="let line of successMessage.split('\n'); let i = index">
+      {{ line }}
+      <br *ngIf="i !== successMessage.split('\n').length - 1" /> <!-- Add <br> for all lines except the last one -->
+    </div>
+  </alert>
+
+  <!-- Button to initiate BLAST -->
+  <div class="blast-launch-button">
+    <button class="bton" (click)="launchBlast()">Launch BLAST</button>
+  </div>
+
+</div>

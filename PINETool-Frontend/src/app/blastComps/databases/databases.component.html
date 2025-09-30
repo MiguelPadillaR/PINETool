@@ -1,0 +1,108 @@
+<div class="database-interface">
+  <h2>BLAST Database Interface</h2>
+  <tabset>
+    <tab>
+      <ng-template tabHeading>
+        <h4>Database creation</h4>
+      </ng-template>
+      <accordion [isAnimated]="true">
+        <accordion-group heading="Module description:">
+          <h5>Overview:</h5>
+          <p>This module <b>allows the user to create BLAST nucleotides/proteins databases from a single FASTA file</b>.
+            The <i>Database creation tab</i> is open by default.
+            The user can give the database a name, or use the file name by default.
+            The local updated BLAST database list will be displayed on the <i>Local databases tab</i> after creation.
+            Users can use the database list on the <i>Local databases tab</i> to get a brief summary of the database
+            (date and time of creation, number of sequences etc...)
+          </p>
+          <h5>How to generate a BLASTdb:</h5>
+          <ol>
+            <li>Upload the FASTA file using the file selector.</li>
+            <li>Give the database a name <b>(optional)</b>.</li>
+            <li>Press the "Generate BLASTdb" button and wait until is finished.</li>
+          </ol>
+          <b>NOTE:</b> The bigger the files, the longer the waiting. Please be patient in those cases.
+        </accordion-group>
+        <accordion-group heading="Upload FASTA File:" [isOpen]="true" [isDisabled]="true">
+          <!-- File input for FASTA file -->
+          <div class="fasta-input">
+            <p><i>Drag a file or click to select one manually:</i></p>
+            <input type="file" id="batch" (change)="onFileSelected($event)" />
+          </div>
+        </accordion-group>
+        <accordion-group heading="Database type:" [isOpen]="true" [isDisabled]="true">
+          <!-- Radio buttons for database type -->
+          <div class="radio">
+            <label>
+              <input type="radio" name="-dbtype" [(ngModel)]="selectedDbType" value="nucl" checked /> Nucleotide
+            </label>
+          </div>
+          <div class="radio">
+            <label>
+              <input type="radio" name="-dbtype" [(ngModel)]="selectedDbType" value="prot" /> Protein
+            </label>
+          </div>
+        </accordion-group>
+        <accordion-group heading="Database name (optional):" [isOpen]="true" [isDisabled]="true">
+          <!-- Text field for database name -->
+          <input type="text" [(ngModel)]="database_name" name="output_db_name" placeholder="Database Name" />
+        </accordion-group>
+      </accordion>
+      <!-- Button to generate the database -->
+      <button class="bton" (click)="generateDatabase()">Generate BLASTdb</button>
+    </tab>
+
+    <tab>
+      <ng-template tabHeading>
+        <h4>Local databases</h4>
+      </ng-template>
+      <accordion [isAnimated]="true">
+
+        <accordion-group heading="Get information for these databases:" [isOpen]="true" [isDisabled]="true">
+          <app-database-list (selectedDatabaseChange)="onDatabaseSelected($event)"></app-database-list>
+          <!-- Button to get database info-->
+          <button class="bton" (click)="getBlastDbInfo()">Get BLASTdb info</button>
+        </accordion-group>
+
+        <accordion-group heading="BLAST database information:" [isOpen]="true" [isDisabled]="true">
+          <div class="response-box">
+            <textarea [(ngModel)]="commandResponse" readonly class="large-textarea"></textarea>
+            <p></p>
+            <!-- Button to get delete BLASTdb-->
+            <button class="btn btn-danger" (click)="deleteDatabase()">Delete BLASTdb</button>
+          </div>
+        </accordion-group>
+
+      </accordion>
+    </tab>
+  </tabset>
+  <p></p>
+  <!-- Alerts for user notifications -->
+  <alert *ngIf="informationMessage && !successMessage" type="info" [dismissible]=false>
+    <div *ngFor="let line of informationMessage.split('\n'); let i = index">
+      {{ line }}
+      <br *ngIf="i !== informationMessage.split('\n').length - 1" /> <!-- Add <br> for all lines except the last one -->
+    </div>
+  </alert>
+  <p></p>
+
+  <!-- Progress bar -->
+  <div *ngIf="this.inProgress" class="card">
+    <p-progressBar color="#257AFF" mode="indeterminate" [style]="{'height': '6px'}"></p-progressBar>
+  </div>
+  <p></p>
+
+  <alert *ngIf="errorMessage && !successMessage" type="danger" [dismissible]=false>
+    <div *ngFor="let line of errorMessage.split('\n'); let i = index">
+      {{ line }}
+      <br *ngIf="i !== errorMessage.split('\n').length - 1" /> <!-- Add <br> for all lines except the last one -->
+    </div>
+  </alert>
+  <p></p>
+  <alert *ngIf="successMessage" type="success" [dismissible]=false>
+    <div *ngFor="let line of successMessage.split('\n'); let i = index">
+      {{ line }}
+      <br *ngIf="i !== successMessage.split('\n').length - 1" /> <!-- Add <br> for all lines except the last one -->
+    </div>
+  </alert>
+</div>

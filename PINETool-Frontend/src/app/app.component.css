@@ -1,0 +1,208 @@
+.main,
+.login-c {
+  background-image: url('src/assets/mpineforest2.jpg');
+  background-size: 200vw 200vh;
+  background-position: top;
+  background-repeat: repeat-y;
+  padding-left: 3%;
+  padding-right: 3%;
+  padding-bottom: 7vh;
+  padding-top: 0.5%;
+  max-width: 200vh;
+}
+
+.top {
+  margin-left: 2%;
+  margin-right: 1.5%;
+  margin-bottom: 0.5%;
+  display: flex;
+  font-size: 16pt;
+  color: azure;
+  align-items: last baseline;
+  /* Center vertically */
+  border-radius: 10pt;
+  width: max-content;
+}
+
+.brand-logo {
+  height: 100px;
+  padding: 8pt;
+  transition: 0.3s ease;
+}
+
+.brand-logo:hover {
+  filter: invert(30%);
+  transition: 0.3s;
+}
+
+.user {
+  display: flex;
+  background-color: rgba(78, 94, 66, 0.788);
+  border-radius: 10pt;
+
+  .username,
+  ul {
+    vertical-align: middle;
+    margin-top: 2pt;
+    margin-bottom: 2pt;
+    margin-right: 0;
+  }
+}
+
+.username {
+  width: auto;
+  height: auto;
+  max-width: 30vh;
+  white-space: nowrap;
+  margin-left: 10pt;
+}
+
+.links {
+  background-color: rgba(78, 94, 66, 0.788);
+  /* rgba(19, 69, 128, 0.788) rgba(78, 94, 66, 0.788) */
+  border-radius: 5px;
+  padding: 5px;
+  display: flex;
+  align-items: center;
+  /* Center vertically */
+  justify-content: center;
+  /* Center horizontally */
+  width: max-content;
+
+}
+
+.logout,
+.orf {
+  font-size: 16px;
+  color: aliceblue;
+  background-color: dimgray;
+  padding: 5px;
+  border-radius: 5px;
+  margin: 0;
+  /* Reset margin to remove default spacing */
+  transition: 0.6s ease;
+
+}
+
+.orf {
+  color: rgb(32, 96, 160);
+  background-color: aliceblue;
+}
+
+.logout:hover {
+  color: black;
+  background-color: azure;
+  transition: color 0.6s;
+
+}
+
+.orf:hover {
+  color: aliceblue;
+  background-color: rgb(32, 96, 160);
+  transition: background-color 0.4s;
+
+}
+
+.seqserv-logo {
+  width: 170px;
+  padding: 5pt;
+  background-color: aliceblue;
+  border-radius: 5px;
+  transition: 0.4s ease;
+}
+
+.seqserv-logo:hover {
+  background-color: #ffebcd;
+  transition: background-color 0.4s;
+}
+
+nav div {
+  padding: 3pt;
+  vertical-align: middle;
+}
+
+nav ul {
+  list-style: none;
+  padding: 10;
+  display: flex;
+  /* Display the list items horizontally */
+  vertical-align: middle;
+}
+
+nav li {
+  margin-right: 10px;
+  /* Adjust spacing between links */
+  margin-left: 10px;
+  text-align: center;
+  vertical-align: middle;
+}
+
+/* Add additional styles as needed for links */
+nav a {
+  text-decoration: none;
+  color: burlywood;
+  /* Link text color */
+  font-weight: bold;
+  /* Link text style */
+  transition: 0.3s ease;
+
+}
+
+/* Add hover styles */
+nav a:hover {
+  color: blanchedalmond;
+  /* Change color on hover */
+  transition: color 0.3s;
+  /* Add a smooth transition effect */
+}
+
+.logo-container {
+  /* position: absolute;
+  top: 1%;
+  left: 45%;
+  transform: translateX(-50%);
+  */
+  z-index: 999;
+}
+
+.main-logo {
+  cursor: pointer;
+  width: 20vh;
+  /* Set the width to 20% of the viewport width */
+  height: auto;
+  /* Allow the height to adjust according to the aspect ratio */
+  max-width: 300px;
+  /* Set a maximum width to limit scaling */
+  max-height: auto;
+  /* Set a maximum height to limit scaling */
+  border-radius: 5pt;
+  transition: 0.5s ease-in-out;
+  filter: contrast(10%);
+  filter: invert(00%);
+  padding: 10px;
+}
+
+.main-logo:hover {
+  border-radius: 8pt;
+  transition: 0.5s ease-in-out;
+  filter: contrast(150%) invert(10%);
+  /* Combine filters */
+  background-color: rgba(78, 94, 66, 0.5);
+
+}
+
+footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  background-color: rgba(78, 94, 66, 1);
+  color: #ecf0f1;
+  text-align: center;
+  padding: 3pt;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+}

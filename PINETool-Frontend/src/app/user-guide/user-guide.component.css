@@ -1,0 +1,149 @@
+.container {
+    border: 2px solid rgba(78, 94, 66, 0.788);
+    border-radius: 10px;
+    padding: 20px;
+    background-color: #ecf0f1;
+    max-width: 3200px;
+    font-size: 20px;
+    text-align: justify;
+}
+
+p,
+ol,
+ul {
+    font-size: 20px
+}
+
+a {
+    color: rgba(78, 94, 66);
+}
+
+b {
+    color: rgba(78, 94, 66);
+
+}
+
+.bold {
+    color: blanchedalmond;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    background-color: #ecf0f1;
+}
+
+header {
+    background-color: rgba(78, 94, 66, 0.788);
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+    color: white;
+    text-align: center;
+    padding: 1em;
+    transition: 0.5s ease;
+}
+
+header:hover {
+    background-color: rgba(78, 94, 66, 1);
+    transition: 0.5s;
+}
+
+nav {
+    background-color: #333;
+    color: white;
+    padding: 0.5em;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    padding: 0.5em 1em;
+}
+
+nav a:hover {
+    background-color: #555;
+}
+
+main {
+    padding: 1em;
+}
+
+section {
+    margin-bottom: 1.5em;
+    padding: 10pt;
+    border: solid;
+    border-color: rgba(78, 94, 66, 0.788);
+    border-radius: 10px;
+    transition: 0.5s ease;
+}
+
+section:hover {
+    background-color: rgb(220, 225, 226);
+    border-radius: 20px;
+    background-color: rgba(78, 94, 66);
+    color: #ecf0f1;
+    transition: 0.5s;
+
+    h2,
+    h4,
+    h5,
+    i,
+    b {
+        color: blanchedalmond;
+    }
+
+    a {
+        color: #ecf0f1;
+    }
+
+    a:hover {
+        color: blanchedalmond;
+        transition: 0.2s;
+    }
+
+}
+
+h2,
+h4,
+h5 {
+    color: rgba(78, 94, 66, 0.788);
+}
+
+.start {
+    background-color: rgb(220, 225, 226);
+    border-radius: 20px;
+    background-color: rgba(78, 94, 66);
+    color: #ecf0f1;
+    padding: 20pt;
+    text-align: center;
+
+    p {
+        font-size: 25px;
+    }
+
+    h2 {
+        color: blanchedalmond;
+    }
+}
+
+.dropdown-content {
+    display: none;
+    padding-left: 20px;
+}
+
+.section-header:hover .dropdown-content {
+    display: block;
+}
+
+.quickLink {
+    color: blanchedalmond;
+    font-weight: bold;
+}
+
+.quickLink:hover {
+    color: rgb(220, 225, 226);
+    cursor: pointer;
+    transition: 0.1s;
+}

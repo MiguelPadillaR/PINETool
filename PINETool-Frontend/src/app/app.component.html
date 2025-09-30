@@ -1,0 +1,57 @@
+<main class="main">
+  <ng-template #loginNav>
+    <app-login></app-login>
+  </ng-template>
+  <header class="header">
+    <nav *ngIf="authService.isLoggedIn | async; else loginNav">
+      <div class="top">
+        <div class="logo-container">
+          <a [routerLink]="['/']" title="PINETool Homepage">
+            <img class="main-logo" src="assets/PINETool-logo4.png" alt="logo">
+          </a>
+        </div>
+        <a href="https://fmp.uma.es/" target="_blank" title="BIO-114 Homepage">
+          <img class="brand-logo" src="assets/Bio114-new-logo.png" alt="logo">
+        </a>
+        <div class="user">
+          <p class="username">Logged as: {{ username }}</p>
+          <ul>
+            <li><a [routerLink]="['/']" (click)="logout()">
+                <p class="logout">Logout</p>
+              </a></li>
+          </ul>
+        </div>
+      </div>
+      <ul>
+        <div class="links">
+          <li><a [routerLink]="['/']" (click)="checkUsername()">Home</a></li>
+          <li><a [routerLink]="['/db']" (click)="checkUsername()">Databases</a></li>
+          <li><a [routerLink]="['/blast']" (click)="checkUsername()">BLAST</a></li>
+          <li><a [routerLink]="['/results']" (click)="checkUsername()">Results</a></li>
+          <li><a [routerLink]="['/extraction']" (click)="checkUsername()">Extraction</a></li>
+          <li><a [routerLink]="['/orf-finder']" (click)="checkUsername()">ORF Finder</a></li>
+          <li><a [routerLink]="['/user-guide']" (click)="checkUsername()">User guide</a></li>
+          <li><a href="https://www.ncbi.nlm.nih.gov/orffinder/" target="_blank">
+              <p class="orf">NCBI ORF finder</p>
+            </a></li>
+          <li><a href="https://fmp.uma.es/sequenceserver/" target="_blank"><img class="seqserv-logo"
+                src="https://sequenceserver.com/img/logos/SequenceServer_logo-small.webp" alt="logo"></a></li>
+        </div>
+      </ul>
+    </nav>
+  </header>
+  <router-outlet *ngIf="authService.isLoggedIn | async"></router-outlet>
+
+  <alert *ngIf="errorMessage" type="danger" [dismissible]=false>
+    <div *ngFor="let line of errorMessage.split('\n'); let i = index">
+      {{ line }}
+      <br *ngIf="i !== errorMessage.split('\n').length - 1" /> <!-- Add <br> for all lines except the last one -->
+    </div>
+  </alert>
+
+  <footer>
+    <p>&copy; 2024 <a style="color: #ecf0f1" href="https://fmp.uma.es/" target="blank">BIO-114</a>. All rights reserved.
+    </p>
+    <p>POWERED BY <a style="color: #ecf0f1" href="https://www.scbi.uma.es/web/supercomputing/" target="blank">PICASSO</a></p>
+  </footer>
+</main>

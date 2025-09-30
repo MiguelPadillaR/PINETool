@@ -1,0 +1,276 @@
+<div class="container">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>BLAST App User Guide</title>
+    </head>
+
+    <body>
+
+        <header>
+            <h1>PINETool User Guide</h1>
+        </header>
+
+        <nav style="text-align: justify;">
+            <a (click)="scrollToSection('blastdb')">BLAST Database</a>
+            <a (click)="scrollToSection('blast')">BLAST search</a>
+            <a (click)="scrollToSection('results')">Results</a>
+            <a (click)="scrollToSection('extraction')">Extraction</a>
+            <a (click)="scrollToSection('orf')">ORF Finder</a>
+            <a (click)="scrollToSection('tutorial')"><b style="color: white">Tutorial</b></a>
+            <a (click)="scrollToSection('timeout')">About long processes</a>
+            <a class="link" href="../assets//PINETool-TUTORIAL.pdf" target="_blank" title="PINETool Tutorial"><b
+                    style="color: white">PINETool step-by-step tutorial</b></a>
+            <!--<a href="../assets//PINETool-SETUP-GUIDE.pdf" target = "_blank" title = "PINETool setup guide"><b style="color: white">PINETool setup guide</b></a>-->
+        </nav>
+
+        <main>
+            <section id="start" class="start">
+                <h2>Getting Started</h2>
+                <p>
+                    Welcome to the PINETool user guide. This section provides information about each module and an
+                    overview of the basic steps to get started with the app.
+                    If you want to skip the module's description and just want to learn how to use the tool, check this
+                    <a class="quickLink" href="../assets//PINETool-TUTORIAL.pdf" target="_blank"
+                        title="PINETool Tutorial">step-by-step tutorial</a> to get started.<br>
+                    If you want the text based alternative on how to use PINETool, jump over to the <a class="quickLink"
+                        (click)="scrollToSection('tutorial')">Tutorial</a> section directly.
+                    All module descriptions are listed here as well as in their respective modules.
+                </p>
+            </section>
+
+            <section id="blastdb">
+                <h2>BLAST database module overview:</h2>
+                <p>This module <b>allows the user to create BLAST nucleotides/proteins databases from a single FASTA
+                        file</b>. The <i>Database creation tab</i> is open by default.
+                    The user can give the database a name, or use the file name by default.
+                    The local updated BLAST database list will be displayed on the <i>Local databases tab</i> after
+                    creation.
+                    Users can use the database list on the <i>Local databases tab</i> to get a brief summary of the
+                    database (date and time of creation, number of sequences etc...)
+                </p>
+            </section>
+
+            <section id="blast">
+                <h2>BLAST search module overview</h2>
+                <p>This module <b>allows the user to make a BLAST query and display the results in the <i>Results
+                            module</i></b>.
+                    The user can upload a FASTA file or paste the sequence in the textbox.
+                    If no ID is provided in the pasted sequence, default ID will be assigned ('query_sequence').<br>
+                    Depending on the choice selected for the query sequence, the entry for the results will show up in
+                    the BLAST history (on the <i>Results</i> module) with the default ID, the FASTA ID of the first
+                    pasted sequence or the FASTA file name.<br>
+                    <b>NOTE:</b> If a pasted sequence and a FASTA file are provided at the same time, the query will use
+                    the file over the sequence.
+                </p>
+            </section>
+
+            <section id="results">
+                <h2>Results module overview:</h2>
+                <p>This module <b>allows the user to see the results of BLAST queries made.</b>
+                    If the table has more than 20 rows, pagination below can be used to navigate through the hits.
+                    The user can also select the rows they are interested on the left-most column of the table.
+                    They can also sort the table by clicking on the correponding header (ascending and descending
+                    order).
+                    The user can use the search bar to display all of the rows that contain the search query.
+                    At the bottom of the page, there are six buttons to retrieve and visualize different information<br>
+                </p>
+                <h4>Available actions:</h4>
+                <ul>
+                    <li><b>Table sorting:</b> Click on the selected column header to sort all rows in
+                        ascending/descending value.</li>
+                    <li><b>Search bar:</b> Filters all rows of the table that contain the search query.</li>
+                    <li><b>Select all entries:</b> Selects all rows from the table.</li>
+                    <li><b>View selected Hit(s) in FASTA:</b> Displays the full FASTA sequence of the hits' subject ID.
+                    </li>
+                    <li><b>View all alignments (top 250):</b> Shows alingment information for all hits on the table.
+                        Only the most relevant 250 hits are displayed.</li>
+                    <li><b>Download selected Hit(s):</b> Downloads the matching hit sequence from the BLASTdb using the
+                        <b style="font-family: 'Courier New', Courier, monospace">sstart</b> and <b
+                            style="font-family: 'Courier New', Courier, monospace">ssend</b> as range.</li>
+                    <li><b>Download selected BLASTdb entry:</b> Downloads the full FASTA sequence of the respective
+                        BLASTdb entry.</li>
+                    <li><b>Download table as CSV:</b> Downloads all of the hit table in .xlsx format.</li>
+                    <li><b>Download table as PDF:</b> Downloads all of the hit table in .pdf format.</li>
+                </ul>
+
+            </section>
+
+            <section id="extraction">
+                <h2>Extraction module overview:</h2>
+                <h4>Manual extraction</h4>
+                <p>This module <b>allows the user to extract a FASTA sequence directly from the selected BLASTdb.</b>
+                    The user has one of two options:</p>
+                <ul>
+                    <li><b>Retrieve a full entry:</b> The user must leave the range fields empty, select the database
+                        and input only input the ID.
+                    </li>
+                    <li><b>Retrieve a part of the entry:</b> The user must select the database and use all fields
+                        available to specify the section.
+                    </li>
+                    <li><b>Retrieve all BLASTdb entries:</b> The user must type 'all' in the ID field and leave the
+                        range fields empty. If a range is set, it will return all sequences with only the specified
+                        range instead of the full sequence.
+                    </li>
+                </ul>
+                <p><b>NOTE:</b> First range index is 1, not 0!</p>
+
+                <h4>Batch extraction</h4>
+                <p>If multiple extractions from multiple BLASTdbs are needed and using the manual extraction module is
+                    too time consuming, the user can load a CSV file that contains the following information in each
+                    line:</p>
+                <ul>
+                    <li><b>The BLASTdb path</b> (full or relative path).</li>
+                    <li><b>The FASTA id of the entry.</b></li>
+                    <li><b>The start index.</b></li>
+                    <li><b>The finish index.</b></li>
+                </ul>
+                <p>If no valid range is specified (both index are not provided or are the same number), it will extract
+                    the entire sequence.<br>
+                    Remember, full path is dependant on the Picasso username, so users should get it by selecting the
+                    database from the <b>Local Database</b> tab in the <b>Database</b> module.</p>
+            </section>
+
+            <section id="orf">
+                <h2>ORF Finder module overview:</h2>
+                <p>
+                    This module <b>allows the user to translate nucleotides into proteins and retrieve all Open Reading
+                        Frames (ORF) in a given nuncleotide FASTA sequence</b>. <br>
+                    The user can enter sequences manually through the textbox or by uploading a file with all sequences.
+                    Once the translation and ORF finding is completed, it automatically downloads the FASTA formatted
+                    results into the local system.
+                </p>
+            </section>
+
+            <section id="tutorial">
+                <h2><b>Tutorial</b></h2>
+                <p>If you want to see the step-by-step tutorial presentation, <a class="link"
+                        href="../assets//PINETool-TUTORIAL.pdf" target="_blank" title="PINETool Tutorial">click
+                        here</a>.</p>
+                <h4>Managing a BLAST database:</h4>
+                <p>
+                    Go to the top navigation bar and click the <b style="font-style: italic;">Database</b> header to go
+                    to the BLASTdb module. You can see two tabs: <b style="font-style: italic;">Database creation</b>
+                    (opened by default) and <b style="font-style: italic;">Local databases</b>.
+                </p>
+                <h5>Creating a BLAST database</h5>
+                <p>
+                    From the Database module, go to the <b style="font-style: italic;">Database creation tab</b>. To
+                    create a BLASTdb, follow these steps:
+                </p>
+                <ol>
+                    <li>Move to the <i>Upload a FASTA</i> file section and select a FASTA file for your database.</li>
+                    <li>Move to the Database type section to specify the type of database you are creating. It should be
+                        the same as the FASTA file: Nucleotide (DNA/RNA) or protein (aminoacids).</li>
+                    <li>In he <i>Database name section</i>, it is recommended to give the BLASTdb a name (unless the
+                        filename is clear enough), but it's not mandatory.</li>
+                    <li>Once you are done, click the <i>Create BLASTdb</i> button and wait for the popup to indicate the
+                        process has finished and click any of the buttons.</li>
+                </ol>
+                <p>
+                    The newly created database should be available to use now. You can directly work with it in the
+                    BLAST module or get some generation information from the Local databases tab.
+                </p>
+                <h5>Additional options for BLAST databases</h5>
+                <p>
+                    From the Database module, go to the <b style="font-style: italic;">Local databases tab</b>. You can
+                    either get information from a local BLASTdb or delete it.
+                </p>
+                <ol>
+                    <li>Select one of the databases from the available list.</li>
+                    <li>Click the corresponding button of the action you want to perform:</li>
+                    <ul>
+                        <li><i>Get BLASTdb info</i> will display the database information on the textbox. </li>
+                        <li><i>Delete BLASTdb</i> will ask for confirmation before deleting the database. </li>
+                    </ul>
+                </ol>
+                <h4>Launching a BLAST query:</h4>
+                <p>
+                    Go to the top navigation bar and click the <b style="font-style: italic;">BLAST</b> header to go to
+                    the BLAST module. To launch a BLAST search, follow these steps:
+                </p>
+                <ol>
+                    <li>In the <i>BLAST type</i> section, indicate the type of BLAST to perform (each type is explained
+                        in the option available)</li>
+                    <li>To introduce the query sequence you want to search for, you can do one of two options:</li>
+                    <ul>
+                        <li>Go to the <i>Query section</i> and paste the sequence in the textbox (FASTA ID is not
+                            mandatory)</li>
+                        <li>Go to the <i>Upload FASTA file</i> section and upload a file.</li>
+                    </ul>
+                    <li>Go to the <i>Select database</i> section and choose an available BLASTdb. Make sure the query
+                        sequence and BLASTdb match the BLAST search type.</li>
+                    <li>Click the <i>Launch BLAST</i> button and wait for the notifications to indicate the process has
+                        finished</li>
+                </ol>
+                <p>
+                    Now, you can keep doing more BLAST searches or see the output of the last 10 searches performed. The
+                    resulta are directly displayed on the "Results" module.
+                </p>
+
+                <h4>Getting BLAST results:</h4>
+                <p>
+                    Go to the top navigation bar and click the <b style="font-style: italic;">Results</b> header to go
+                    to the Results module.
+                    Here you will have multiple options: select what BLAST query to inspect, sort and filter the
+                    tabulated results and visualize or download hit data directly to our local system.
+                    We recommend you thoroughly check the module description if you want to learn more.
+                </p>
+
+                <h4>Extracting sequences:</h4>
+                <p>
+                    Go to the top navigation bar and click the <b style="font-style: italic;">Extraction</b> header to
+                    go to the Extraction module.
+                    The options available allow for the user to extract concrete sequences within a range that may be of
+                    interest and/or not present in any of the BLAST searches, or retrieve just a fragment of an entire
+                    sequence.
+                    Specify the number of extractions, the sequence ID and the range (leave empty if you want the full
+                    sequence) and click the <i>Extract sequence</i> button and all sequences will be downloaded in a
+                    single file directly to our local system.
+                    You can also use 'all' to search the specified range in all database entries, or give no range to
+                    retrieve all database full sequences.
+                </p>
+                <p>
+                    The same parameters for sequence extraction apply to the <b style="font-style: italic;">Batch
+                        Extraction</b> module.
+                    Click on the header and load a comma-separated value file with the database path in Picasso, the
+                    entry ID and the range.
+                    If you want the full sequence, use the same number for the range index or just leave them empty.
+                    An example is available in the specific module description.
+                </p>
+            </section>
+
+            <section id="timeout">
+                <h2>About long processes:</h2>
+                <p>
+                    In ocassions, data handled might be so big it may take a long time to process.
+                    As of the current state of PINETool, <b>there's a 25 minute time limit for processes to finish.
+                        Anything longer than that will timeout and won't return any results</b>.
+                    This is because of how Picasso's servers work and <b>using a terminal/command console and an SSH
+                        connection with your user credentials might be required for larger jobs</b>.
+                    For more informattion, please check the following online resources:
+                </p>
+                <ul>
+                    <li><a href="https://github.com/SCBI-Picasso/Picasso-Documentation" target="_blank">Picasso's
+                            Documentation (github)</a></li>
+                    <li><a href="https://scbi-picasso.github.io/Picasso-Documentation/" target="_blank">Picasso's
+                            Documentation (site)</a></li>
+                    <li><a href="https://www.scbi.uma.es/downloads/instrucciones_uso_picasso.pdf"
+                            target="_blank">Picasso's user guide</a></li>
+                </ul>
+                <p>
+                    It is also advisable to <i>check the SCBI's Supercomputing and Training sections</i> in depth to
+                    have better grip of Picasso's usage:
+                </p>
+                <ul>
+                    <li><a href="https://www.scbi.uma.es/site/" target="_blank">Supercomputing and Bioinnovation center
+                            website</a></li>
+                </ul>
+
+
+            </section>
+
+        </main>
+    </body>
+</div>

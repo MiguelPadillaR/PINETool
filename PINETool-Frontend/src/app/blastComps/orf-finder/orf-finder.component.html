@@ -1,0 +1,70 @@
+<div class="orf">
+  <h2>Open Reading Frame Finder</h2>
+  <accordion [isAnimated]="true">
+    <accordion-group heading="Module description:" [isOpen]="false">
+      <h5>Overview:</h5>
+      <p>
+        This module <b>allows the user to translate nucleotides into proteins and retrieve all Open Reading Frames (ORF)
+          in a given nuncleotide FASTA sequence</b>. <br>
+        The user can enter sequences manually through the textbox or by uploading a file with all sequences.
+        Once the translation and ORF finding is completed, it automatically downloads the FASTA formatted results into
+        the local system.
+      </p>
+    </accordion-group>
+
+    <accordion-group heading="Nucleotide to protein translator" [isOpen]="true" [isDisabled]="true">
+      <div class="n2p-form">
+        <label for="fastaSequence">Enter FASTA sequence:</label>
+        <p> <!-- Skip line--> </p>
+        <textarea id="fastaSequence" [(ngModel)]="fileContent" rows="10" cols="100"></textarea>
+      </div>
+    </accordion-group>
+
+    <accordion-group heading="Minimal ORF sequence length (in aminoacids):" [isOpen]="true" [isDisabled]="true">
+      <label>Minimal ORF sequence length:</label>
+      <input type="number" [(ngModel)]="minLen" (input)="checkValue($event)">
+
+    </accordion-group>
+
+    <accordion-group heading="Select FASTA file:" [isOpen]="true" [isDisabled]="true">
+      <div class="file-input">
+        <p><i>Drag a file or click to select one manually:</i></p>
+        <input type="file" id="batch" (change)="onFileSelected($event)" />
+      </div>
+    </accordion-group>
+
+  </accordion>
+  <p></p>
+
+  <!-- Alerts for user notifications -->
+  <alert *ngIf="informationMessage && !successMessage" type="info" [dismissible]=false>
+    <div *ngFor="let line of informationMessage.split('\n'); let i = index">
+      {{ line }}
+      <br *ngIf="i !== informationMessage.split('\n').length - 1" /> <!-- Add <br> for all lines except the last one -->
+    </div>
+  </alert>
+  <p></p>
+
+  <!-- Progress bar -->
+  <div *ngIf="this.inProgress" class="card">
+    <p-progressBar color="#257AFF" mode="indeterminate" [style]="{'height': '6px'}"></p-progressBar>
+  </div>
+  <p></p>
+
+  <alert *ngIf="errorMessage && !successMessage" type="danger" [dismissible]=false>
+    <div *ngFor="let line of errorMessage.split('\n'); let i = index">
+      {{ line }}
+      <br *ngIf="i !== errorMessage.split('\n').length - 1" /> <!-- Add <br> for all lines except the last one -->
+    </div>
+  </alert>
+  <p></p>
+  <alert *ngIf="successMessage" type="success" [dismissible]=false>
+    <div *ngFor="let line of successMessage.split('\n'); let i = index">
+      {{ line }}
+      <br *ngIf="i !== successMessage.split('\n').length - 1" /> <!-- Add <br> for all lines except the last one -->
+    </div>
+  </alert>
+  <div class="orf-button">
+    <button class="bton" (click)="findOrfs()">Find ORFs</button>
+  </div>
+</div>

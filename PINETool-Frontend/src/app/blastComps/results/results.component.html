@@ -1,0 +1,132 @@
+<div class="blast-results">
+  <app-blast-history [blastHistory]="history" (fileSelected)="onFileSelected($event)"></app-blast-history>
+  <accordion [isAnimated]="true">
+    <h2>BLAST Results</h2>
+    <accordion-group heading="Module description:">
+      <h5>Overview:</h5>
+      <p>This module <b>allows the user to see the results of BLAST queries made.</b>
+        If the table has more than 20 rows, pagination below can be used to navigate through the hits.<br>
+        The user can also select the rows they are interested on the left-most column of the table. They can also sort
+        the table by clicking on the correponding header (ascending and descending order).<br>
+        The user can use the search bar to display all of the rows that contain the search query.
+        At the bottom of the page, there are six buttons to retrieve and visualize different information<br>
+      </p>
+      <h5>Available actions:</h5>
+      <ul>
+        <li><b>Table sorting:</b> Click on the selected column header to sort all rows in ascending/descending value.
+        </li>
+        <li><b>Search bar:</b> Filters all rows of the table that contain the search query.</li>
+        <li><b>Select all entries:</b> Selects all available rows from the table.</li>
+        <li><b>View selected Hit(s) in FASTA:</b> Displays the full FASTA sequence of the hits' subject ID.</li>
+        <li><b>View all alignments (top 250):</b> Shows alingment information for all hits on the table. Only the most
+          relevant 250 hits are displayed.</li>
+        <li><b>Download selected Hit(s):</b> Downloads the matching hit sequence from the BLASTdb using the <b
+            style="font-family: 'Courier New', Courier, monospace">sstart</b> and <b
+            style="font-family: 'Courier New', Courier, monospace">ssend</b> as range.</li>
+        <li><b>Download selected BLASTdb entry:</b> Downloads the full FASTA sequence of the respective BLASTdb entry.
+        </li>
+        <li><b>Download table as CSV:</b> Downloads all of the hit table in .xlsx format.</li>
+        <li><b>Download table as PDF:</b> Downloads all of the hit table in .pdf format.</li>
+      </ul>
+      <b>NOTE:</b> The bigger the files, the longer the waiting. Please be patient in those cases.
+    </accordion-group>
+    <accordion-group [isOpen]="true" [isDisabled]="true">
+      <div class='search'>
+        <label class='searchLabel'>Search bar</label>
+        <input class="searchBar" type="text" [(ngModel)]="searchQuery" placeholder="Search...">
+      </div>
+      <h6>Selected BLAST: {{this.selectedFileName}} ({{this.tabulatedResults.length}} entries)</h6>
+      <div class='top'>
+        <h6>Now showing: {{ (this.itemsPerPage * (this.currentPage - 1)) + 1 }}-{{ (this.currentPage ===
+          this.getPages().length ? this.tabulatedResults.length : this.itemsPerPage * this.currentPage) }}
+          of {{ this.tabulatedResults.length }}</h6>
+      </div>
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Select</th>
+            <th (click)="sortData('blastdb')">BLASTdb</th>
+            <th (click)="sortData('qseqid')">Query ID</th>
+            <th (click)="sortData('sseqid')">Subject ID</th>
+            <th (click)="sortData('pident')">% Identity</th>
+            <th (click)="sortData('length')">Length</th>
+            <th (click)="sortData('mismatch')">Mismatches</th>
+            <th (click)="sortData('gapopen')">Gap Opens</th>
+            <th (click)="sortData('qstart')">Query Start</th>
+            <th (click)="sortData('qend')">Query End</th>
+            <th (click)="sortData('sstart')">Subject Start</th>
+            <th (click)="sortData('send')">Subject End</th>
+            <th (click)="sortData('evalue')">E-Value</th>
+            <th (click)="sortData('bitscore')">Bit Score</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let result of getFilteredPaginatedResults()">
+            <td>
+              <input type="checkbox" [checked]="result.selected" (change)="toggleRowSelection(result)" class="checkbox">
+            </td>
+            <td>{{ result.blastdb }}</td>
+            <td>{{ result.qseqid }}</td>
+            <td>{{ result.sseqid }}</td>
+            <td>{{ result.pident }}</td>
+            <td>{{ result.length }}</td>
+            <td>{{ result.mismatch }}</td>
+            <td>{{ result.gapopen }}</td>
+            <td>{{ result.qstart }}</td>
+            <td>{{ result.qend }}</td>
+            <td>{{ result.sstart }}</td>
+            <td>{{ result.send }}</td>
+            <td>{{ result.evalue.toExponential(2) }}</td>
+            <td>{{ result.bitscore }}</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <alert *ngIf="errorMessage" type="danger" [dismissible]=false>
+        <div *ngFor="let line of errorMessage.split('\n'); let i = index">
+          {{ line }}
+          <br *ngIf="i !== errorMessage.split('\n').length - 1" /> <!-- Add <br> for all lines except the last one -->
+        </div>
+      </alert>
+
+      <div class="blast-selected-hits-actions">
+        <button class="bton2" (click)="selectAllEntries()">Select all entries</button>
+        <button class="bton2" (click)="getFastaHit()">View selected BLASTdb entries full sequences</button>
+        <button class="bton2" (click)="viewAllAlignments()">View alignments (top 250)</button>
+      </div>
+
+      <div class="pagination">
+        <div class="dir-buttons">
+          <button class="btn btn-secondary" [disabled]="this.currentPage === 1"
+            (click)="this.currentPage=this.currentPage-1">&larr;
+            </button>
+              <button class="btn btn-secondary" [disabled]="this.currentPage === this.getPages().length"
+                (click)="this.currentPage=this.currentPage+1">&rarr;</button>
+        </div>
+        <p></p>
+        <div class="pages-button">
+          <button class="btn btn-secondary" (click)="this.currentPage=1">First</button>
+          <button class="page-button" *ngFor="let page of getDisplayedPages()" [class.active]="page === currentPage"
+            (click)="this.currentPage=page">
+            {{ page }}
+          </button>
+          <button class="btn btn-secondary" (click)="this.currentPage=this.getPages().length">Last</button>
+        </div>
+      </div>
+      <p></p>
+      <!-- Progress bar -->
+      <div *ngIf="this.inProgress" class="card">
+        <p-progressBar color="#257AFF" mode="indeterminate" [style]="{'height': '6px'}"></p-progressBar>
+      </div>
+      <p></p>
+      <div class='table-btns'>
+        <div class="blast-table-actions">
+          <button class="bton" (click)="downloadSelected()">Download selected Hit(s)</button>
+          <button class="bton" (click)="downloadHits()">Download selected BLASTdb entry</button>
+          <button class="bton" (click)="downloadTable('xlsx')">Download table as CSV</button>
+          <button class="bton" (click)="downloadTable('pdf')">Download table as PDF</button>
+        </div>
+      </div>
+    </accordion-group>
+  </accordion>
+</div>
